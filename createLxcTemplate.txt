@@ -1,0 +1,19 @@
+Create vm, and then use `./vm2lxc` script to convert to lxc container
+
+Adjust container as needed and then make a backup as snapshot with zstd compression in the webUI
+
+Find the dump directory for the drive you pointed the backup to
+  - local-disk: `/var/lib/pve/local-<disk>/dump/`
+  - DIR:  `/mnt/pve/<DIR>/dump/`
+
+Go to appropiate datacenter shell and run the following:
+
+$  unzstd vzdump-*.tar.zst -o mytemplate-0.1.0-minimal_20260413_amd64.tar \
+	  # ^ 	      	      ^^^ output file [ `$DISTRO`-`$VERSION`-`minimal|default`_`$DATE`_`$ARCH`.tar ]
+	  # | backup file from webUI 
+
+$  gzip mytemplate-0.1.0-minimal_20260413_amd64.tar
+        #^^^ same output file into tar.gz
+
+$  mv mytemplate-0.1.0-minimal_20260413_amd64.tar.gz /mnt/pve/<DRIVE>/template/cache/
+      #^^ move file to correct drive -->
