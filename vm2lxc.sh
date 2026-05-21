@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 #
 # Convert a VM to an LXC image (does NOT create a template)
-# Forgot who made this but thanks
+#
+# Credits: DietPi Blogs - https://dietpi.com/blog/?p=2642 
 
 #!/bin/bash
 usage()

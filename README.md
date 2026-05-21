@@ -38,3 +38,5 @@ $  mv mytemplate-0.1.0-minimal_20260413_amd64.tar.gz /mnt/pve/<DRIVE>/template/c
 ```
 
 5. Spawn a LXC instance with the template you just made and congrats.
+
+This is based from the article here (huge shoutout to DietPi): https://dietpi.com/blog/?p=2642
